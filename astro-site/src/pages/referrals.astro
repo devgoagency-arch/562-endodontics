@@ -177,7 +177,15 @@ const steps = [
                 <div class="mt-2 space-y-2 text-sm">
                   <label class="flex items-center gap-2"><input type="radio" name="referred_for" value="Consult Only" required /> Consult Only</label>
                   <label class="flex items-center gap-2"><input type="radio" name="referred_for" value="Consult and Treatment as Needed" /> Consult and Treatment as Needed</label>
-                  <label class="flex items-center gap-2"><input type="radio" name="referred_for" value="Emergency Appointment" /> Emergency Appointment</label>
+                  <label class="flex items-start gap-2">
+                    <input type="radio" name="referred_for" value="Emergency Appointment" class="mt-1" aria-describedby="emergency-note" />
+                    <span>
+                      <span class="font-semibold">Emergency Appointment</span>
+                      <span id="emergency-note" class="mt-0.5 block text-xs leading-relaxed text-brand-ink/80">
+                        Reserved for patients experiencing severe pain, facial swelling, or symptoms significantly interfering with daily activities. Emergency scheduling is subject to clinical urgency.
+                      </span>
+                    </span>
+                  </label>
                 </div>
                 <label class="mt-4 flex items-start gap-2 border-t border-stone-200 pt-4 text-sm">
                   <input type="checkbox" name="dental_anxiety_sedation" value="Yes" class="mt-0.5" />
@@ -321,6 +329,24 @@ const steps = [
       </div>
     </div>
   </section>
+
+  <!-- Confirmación al elegir "Emergency Appointment": se pide volver a leer antes de dejarla marcada. -->
+  <dialog id="emergency-dialog" aria-labelledby="emergency-dialog-title" class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl p-6 text-brand-ink shadow-2xl backdrop:bg-black/50">
+    <h2 id="emergency-dialog-title" class="font-heading text-xl font-semibold text-brand-ink">Please confirm: Emergency Appointment</h2>
+    <p class="mt-3 text-sm leading-relaxed text-brand-ink/80">
+      Emergency appointments are reserved for patients experiencing <strong>severe pain, facial swelling, or symptoms significantly interfering with daily activities</strong>.
+      Emergency scheduling is subject to clinical urgency.
+    </p>
+    <p class="mt-3 text-sm leading-relaxed text-brand-ink/80">Is this patient having an emergency?</p>
+    <div class="mt-6 flex flex-col gap-3 sm:flex-row-reverse">
+      <button type="button" id="emergency-confirm" class="rounded-full bg-brand-rust px-6 py-2.5 font-heading text-sm font-semibold text-white transition hover:bg-brand-rustDark">
+        Yes, this is an emergency
+      </button>
+      <button type="button" id="emergency-cancel" class="rounded-full border border-stone-300 px-6 py-2.5 font-heading text-sm font-semibold text-brand-ink transition hover:bg-stone-50">
+        No, choose another option
+      </button>
+    </div>
+  </dialog>
 
   <script>
     import { upload } from '@vercel/blob/client';
@@ -562,6 +588,41 @@ const steps = [
         w.resetTurnstile?.(form);
       }
     });
+
+    // Al elegir "Emergency Appointment" se abre un aviso para releer cuándo aplica. Si confirma, se queda
+    // marcada; si cancela (o cierra con Esc), vuelve a la opción que tenía antes.
+    const referredFor = [...form.querySelectorAll<HTMLInputElement>('input[name="referred_for"]')];
+    const emergencyDialog = document.getElementById('emergency-dialog') as HTMLDialogElement;
+    let previousReferredFor: HTMLInputElement | null = null;
+    let emergencyConfirmed = false;
+    referredFor.forEach((radio) => {
+      radio.addEventListener('change', () => {
+        if (!radio.checked) return;
+        if (radio.value !== 'Emergency Appointment') {
+          previousReferredFor = radio;
+          return;
+        }
+        emergencyConfirmed = false;
+        emergencyDialog.showModal();
+      });
+    });
+    function revertEmergency() {
+      if (emergencyConfirmed) return;
+      const emergency = referredFor.find((r) => r.value === 'Emergency Appointment');
+      if (previousReferredFor) previousReferredFor.checked = true;
+      else if (emergency) emergency.checked = false;
+      (previousReferredFor ?? emergency)?.focus();
+    }
+    document.getElementById('emergency-confirm')?.addEventListener('click', () => {
+      emergencyConfirmed = true;
+      emergencyDialog.close();
+    });
+    document.getElementById('emergency-cancel')?.addEventListener('click', () => {
+      emergencyDialog.close();
+      revertEmergency();
+    });
+    // Cierre con Esc (u otro medio): también vuelve a la opción anterior. Es idempotente.
+    emergencyDialog.addEventListener('close', revertEmergency);
 
     // Para enviar otro referral: se recarga la página con el formulario vacío (también borra los datos del
     // paciente anterior de la pantalla).
