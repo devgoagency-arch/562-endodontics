@@ -121,26 +121,32 @@ const LINK = 'font-semibold text-brand-rust hover:underline';
   </section>
 
   <!-- Dentistas que refieren -->
-  <section class="bg-brand-beige py-16 lg:py-20">
-    <div class="mx-auto max-w-6xl px-6">
-      <h2 class={H2}>Information for Referring Dentists</h2>
-      <p class="mt-5 text-lg text-brand-ink/80">
-        At 562 endodontics, GentleWave may be used as an adjunct to root canal irrigation. It uses fluid dynamics and
-        multisonic acoustic energy to help circulate irrigating solutions through the root canal system. Our doctors
-        determine whether it is appropriate for each case based on the diagnosis, canal anatomy and overall treatment
-        plan.
-      </p>
-      <p class="mt-4 text-lg text-brand-ink/80">
-        Laboratory studies have examined GentleWave’s ability to reduce bacterial levels and its use with conservative
-        canal instrumentation. Clinical studies that compared complete treatment protocols cannot attribute their
-        results to the irrigation system alone. Together, these findings do not establish that GentleWave improves
-        healing rates or long-term treatment outcomes compared with other irrigation methods.
-      </p>
-      <p class="mt-4 text-lg text-brand-ink/80">
-        To refer a patient, please visit our <a href="/referrals/" class={LINK}>Referrals</a> page.
-      </p>
-    </div>
-  </section>
+  <SplitSection
+    bg="bg-brand-beige"
+    imageSrc="/images/technology/562-endodontics-london-ontario-clinician-reviewing-clinical-report.webp"
+    imageAlt="Clinician at a computer reviewing a clinical report in a treatment room"
+    imageAspect="aspect-square"
+    gridCols="md:grid-cols-2"
+    textCols="md:col-span-1"
+    imageCols="md:col-span-1"
+  >
+    <h2 class={H2}>Information for Referring Dentists</h2>
+    <p class="mt-5 text-lg text-brand-ink/80">
+      At 562 endodontics, GentleWave may be used as an adjunct to root canal irrigation. It uses fluid dynamics and
+      multisonic acoustic energy to help circulate irrigating solutions through the root canal system. Our doctors
+      determine whether it is appropriate for each case based on the diagnosis, canal anatomy and overall treatment
+      plan.
+    </p>
+    <p class="mt-4 text-lg text-brand-ink/80">
+      Laboratory studies have examined GentleWave’s ability to reduce bacterial levels and its use with conservative
+      canal instrumentation. Clinical studies that compared complete treatment protocols cannot attribute their
+      results to the irrigation system alone. Together, these findings do not establish that GentleWave improves
+      healing rates or long-term treatment outcomes compared with other irrigation methods.
+    </p>
+    <p class="mt-4 text-lg text-brand-ink/80">
+      To refer a patient, please visit our <a href="/referrals/" class={LINK}>Referrals</a> page.
+    </p>
+  </SplitSection>
 
   <!-- FAQ -->
   <section class="bg-brand-beige/50 py-16 lg:py-20">
