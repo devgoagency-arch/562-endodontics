@@ -1,0 +1,252 @@
+---
+// BORRADOR para revisión clínica (no enlazado ni indexado). Texto del documento del
+// cliente. Misma plantilla que las páginas de tratamiento, sin datos estructurados.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SplitSection from '../../components/treatments/SplitSection.astro';
+import TreatmentFaq from '../../components/treatments/TreatmentFaq.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import DraftBanner from '../../components/DraftBanner.astro';
+
+const indications = [
+  'experience dental anxiety or fear related to dental treatment',
+  'have had difficult or unpleasant dental experiences in the past',
+  'have a strong gag reflex that makes treatment challenging',
+  'have difficulty staying comfortable during longer procedures',
+  'need complex endodontic treatment or have other needs that make conventional dental treatment difficult',
+];
+
+const steps = [
+  ['Assessment and planning.', 'We review your medical history, current medications, allergies, previous experiences with sedation and treatment needs. This helps us decide whether sedation is appropriate and plan your care.'],
+  ['Preparation.', 'You will receive instructions that depend on the type of sedation planned, which may cover food and drink, medications, clothing and transportation. Please follow them to help your appointment proceed safely.'],
+  ['Sedation and treatment.', 'The planned sedation is given according to your treatment plan, and your condition is monitored as required.'],
+];
+
+const beforeAppointment = [
+  'give complete and accurate information about your medical history, including all prescription and over-the-counter medications, sedatives and supplements you take',
+  'tell us if you use cannabis in any form, including smoking, vaping, edibles or oils, with THC, CBD or both',
+  'tell us about any allergies or previous reactions to anesthesia or sedation',
+  'do not stop or change prescribed medication unless your treating clinician tells you to',
+  'contact the clinic before you attend if your health changes or you develop a fever, cough or other acute illness',
+  'tell us if you are pregnant, may be pregnant or are breastfeeding, so we can review the appropriate considerations',
+];
+
+const faqs = [
+  { q: 'Will I be asleep during IV sedation?', a: 'When IV sedation is used to provide moderate sedation, patients remain conscious and able to respond purposefully to verbal instructions or light touch. This differs from general anesthesia, which involves loss of consciousness. Your clinician will explain what to expect from the type of sedation planned for you.' },
+  { q: 'Will I remember the procedure?', a: 'Memory varies. Some patients remember parts of their appointment and others remember little. It depends on the medication, the dose and your individual response.' },
+  { q: 'Can I take a taxi or rideshare home after sedation?', a: 'Yes, if a responsible adult travels with you. After oral or IV sedation, a taxi or rideshare driver does not replace your responsible adult escort. Please confirm your transportation arrangements with our team before your appointment.' },
+];
+
+const H2 = 'font-heading text-3xl font-semibold leading-tight text-brand-rust sm:text-[32px]';
+const H3 = 'font-heading text-2xl font-semibold text-brand-rust';
+const LINK = 'font-semibold text-brand-rust hover:underline';
+---
+
+<BaseLayout
+  title="Sedation Options"
+  description="Information on sedation for endodontic treatment at 562 endodontics in London, Ontario: options, preparation, recovery, side effects and risks."
+  noindex
+  nofollow
+>
+  <PageHero title="Sedation Options at 562 endodontics" image="/images/clinic/562-endodontics-london-ontario-clinic-reception.webp" />
+  <DraftBanner />
+
+  <!-- Intro -->
+  <SplitSection imageSrc="/images/clinic/562-endodontics-london-ontario-treatment-room.webp" imageAlt="Treatment room at 562 endodontics">
+    <p class="text-lg text-brand-ink/80">
+      At 562 endodontics in London, Ontario, we recognize that every patient approaches dental treatment differently.
+      For some, the thought of a root canal or other endodontic procedure causes significant anxiety. Others find it
+      difficult to tolerate dental instruments or to feel at ease in the dental chair.
+    </p>
+    <p class="mt-4 text-lg text-brand-ink/80">
+      Dental sedation uses medication to reduce anxiety and promote relaxation during treatment. The type recommended
+      depends on your health history, your individual needs and the procedure planned.
+    </p>
+    <p class="mt-4 text-lg text-brand-ink/80">This page explains the options and what to expect.</p>
+    <h2 class={`mt-10 ${H2}`}>Understanding Dental Sedation</h2>
+    <p class="mt-5 text-lg text-brand-ink/80">
+      Sedation is not the same as local anesthesia. Sedation helps reduce anxiety, while local anesthesia numbs the
+      area being treated to help prevent pain. We use local anesthesia when it is indicated.
+    </p>
+    <p class="mt-4 text-lg text-brand-ink/80">
+      In minimal and moderate sedation, patients stay conscious and respond to the dental team's verbal instructions,
+      sometimes with a light touch. The level of sedation achieved depends on the medication administered, the dose and
+      the patient’s individual response.
+    </p>
+    <p class="mt-4 text-lg text-brand-ink/80">
+      Sedation is used only when it is indicated, as an addition to other ways of helping patients manage dental
+      treatment. Our dental team will explain which options are available at 562 endodontics and which may suit your
+      circumstances.
+    </p>
+  </SplitSection>
+
+  <!-- Opciones -->
+  <section class="bg-brand-beige py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={H2}>Sedation Options</h2>
+
+      <h3 class={`mt-8 ${H3}`}>Intravenous (IV) sedation</h3>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        IV sedation delivers medication directly into a vein. This allows the sedation provider to give the medication
+        in small amounts and adjust it during treatment, according to your response and the intended level of sedation.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        When used for moderate sedation, IV medication is administered to help patients feel more relaxed while
+        remaining conscious and able to respond purposefully to verbal instructions or light touch. The effects vary
+        according to the medication administered and each patient's response.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        During your appointment, your condition is monitored according to the requirements that apply to IV sedation and
+        to your treatment plan. After treatment, you stay under observation until recovery and discharge criteria are
+        met.
+      </p>
+
+      <h3 class={`mt-8 ${H3}`}>Oral sedation</h3>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        Oral sedation involves taking sedative medication by mouth. The type of medication, timing and level of sedation
+        are determined through an individual assessment. Our team will provide specific instructions before your
+        appointment.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        Your treating clinician will tell you when and where to take the medication.
+      </p>
+
+      <h3 class={`mt-8 ${H3}`}>Nitrous oxide sedation</h3>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        Nitrous oxide, often called laughing gas, is inhaled with oxygen through a small nasal mask. It can help you
+        feel calmer and more relaxed while you stay responsive during treatment.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        Its effects generally begin quickly and wear off relatively rapidly after the nitrous oxide is stopped and
+        oxygen is given.
+      </p>
+    </div>
+  </section>
+
+  <!-- Cuándo se considera y antes de la cita -->
+  <section class="bg-white py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={H2}>When Might Sedation Be Considered?</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">Sedation is not right for everyone. It may be considered for some patients who:</p>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-lg text-brand-ink/80">
+        {indications.map((item) => <li>{item}</li>)}
+      </ul>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        Whether sedation is appropriate depends on your medical history, your medications, the planned treatment and
+        other factors such as age and weight.
+      </p>
+
+      <h2 class={`mt-12 ${H2}`}>What to Expect Before Your Appointment</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        Your sedation experience begins before the day of treatment. If you are interested in sedation for your root
+        canal treatment, please let your family dentist know so it can be noted in your referral.
+      </p>
+      <ol class="mt-5 space-y-4">
+        {steps.map(([title, text], i) => (
+          <li class="flex items-start gap-3 text-lg text-brand-ink/80">
+            <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-rust font-heading text-sm font-semibold text-white" aria-hidden="true">{i + 1}</span>
+            <span><strong>{title}</strong> {text}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-8 text-lg text-brand-ink/80">Before your appointment, please:</p>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-lg text-brand-ink/80">
+        {beforeAppointment.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <h3 class={`mt-8 ${H3}`}>Escort for oral and IV sedation</h3>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        After oral or IV sedation, you cannot drive yourself, and a responsible adult must accompany you home. You may
+        travel by taxi or rideshare service when your responsible adult goes with you, but a driver alone does not
+        replace your escort. Please arrange your escort before your appointment. If no suitable escort is available,
+        your sedation appointment will need to be rescheduled. For nitrous oxide sedation, your dentist will tell you
+        whether you need an escort.
+      </p>
+    </div>
+  </section>
+
+  <!-- Recuperación, límites y riesgos -->
+  <section class="bg-brand-beige py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={H2}>Recovery and Aftercare</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        Recovery differs from person to person and depends on the medication and sedation technique used. After oral or
+        IV sedation, you may stay drowsy, with impaired coordination and judgment, for an extended period even if you
+        feel awake, so plan your schedule around your recovery instructions and do not assume you can return to work or
+        resume normal activities right away.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        Before you go home, we check that discharge criteria are met, and we give written instructions to you and your
+        escort. After oral or IV sedation, you must not drive or operate hazardous machinery for at least 18 hours, or
+        longer if instructed by your clinician. Avoid alcohol and other drugs with sedative effects for at least 18
+        hours, or longer if drowsiness or dizziness persists. Do not make important decisions until it is safe to do so,
+        and follow the written instructions provided by our team.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        Contact 562 endodontics if you have concerns about your recovery or experience unexpected or lasting side
+        effects. For severe breathing difficulty, chest pain, loss of consciousness or any other emergency, seek
+        emergency medical help immediately.
+      </p>
+
+      <h2 class={`mt-12 ${H2}`}>What sedation can and cannot do</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        Sedation does not guarantee that you will be completely unaware of the procedure, have no memory of it, or
+        require fewer appointments. Treatment decisions are based on your clinical needs.
+      </p>
+
+      <h2 class={`mt-12 ${H2}`}>Possible side effects and risks</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        Sedation is not risk-free, even with appropriate assessment, monitoring and precautions. Possible side effects
+        include drowsiness, dizziness, nausea, vomiting, headache and temporary impairment of coordination or judgment,
+        and IV sedation may cause bruising at the needle site. More serious complications can occur, such as breathing
+        difficulty, changes in heart rate or blood pressure, and allergic reactions. Your risk depends on your health,
+        medications and sedation method, and your clinician will explain it before your procedure.
+      </p>
+    </div>
+  </section>
+
+  <!-- Dentistas que refieren -->
+  <section class="bg-white py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={H2}>Information for Referring Dentists</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        If your patient experiences dental anxiety or may benefit from a sedation assessment, please indicate this when
+        submitting your referral. This information helps our team prepare for the consultation and discuss appropriate
+        options. A note in the referral does not mean sedation will be provided. Our team decides whether sedation is
+        appropriate, and which option, after an individual clinical assessment.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-brand-beige/50 py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={`text-center ${H2}`}>Frequently Asked Questions About Sedation</h2>
+      <div class="mt-10">
+        <TreatmentFaq items={faqs} emitSchema={false} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="bg-white py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={H2}>Your care at 562 endodontics</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        At 562 endodontics, our practice is focused on root canal treatment and related endodontic
+        procedures. <a href="/about-us/" class={LINK}>Meet our doctors</a>. If anxiety has made you hesitant about root
+        canal treatment or other endodontic care, we encourage you to talk with our team.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        Patients and referring dentists are welcome to contact 562 endodontics to discuss assessment and the options
+        that may suit your circumstances.
+      </p>
+      <p class="mt-6 text-lg italic text-brand-ink/80">
+        This page is general educational information. It does not replace an individual clinical assessment or the
+        instructions from your treating clinician.
+      </p>
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>

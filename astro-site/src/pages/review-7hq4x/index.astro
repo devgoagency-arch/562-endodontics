@@ -1,0 +1,28 @@
+---
+// Índice de los borradores para enviar al cliente en un solo enlace. No se enlaza
+// desde ninguna otra página y queda fuera de buscadores y sitemap.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import DraftBanner from '../../components/DraftBanner.astro';
+
+const drafts = [
+  ['Surgical Operating Microscopes', '/review-7hq4x/surgical-operating-microscopes/'],
+  ['The GentleWave System', '/review-7hq4x/gentlewave-system/'],
+  ['Sedation Options', '/review-7hq4x/sedation-options/'],
+];
+---
+
+<BaseLayout title="Pages for review" description="Draft pages for clinical review." noindex nofollow>
+  <PageHero title="Pages for review" image="/images/clinic/562-endodontics-london-ontario-treatment-room-wide.webp" />
+  <DraftBanner />
+
+  <section class="bg-white py-16 lg:py-20">
+    <div class="mx-auto max-w-3xl px-6">
+      <ul class="list-disc space-y-3 pl-5 text-lg text-brand-ink/80">
+        {drafts.map(([title, href]) => (
+          <li><a href={href} class="font-semibold text-brand-rust hover:underline">{title}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

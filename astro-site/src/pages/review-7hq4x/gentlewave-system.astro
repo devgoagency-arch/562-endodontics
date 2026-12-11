@@ -1,0 +1,167 @@
+---
+// BORRADOR para revisión clínica (no enlazado ni indexado). Texto del documento del
+// cliente. El video es el mismo del fabricante que ya usa High Tech Facility.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { email, emailHref, phone, phoneHref } from '../../data/business';
+import PageHero from '../../components/PageHero.astro';
+import SplitSection from '../../components/treatments/SplitSection.astro';
+import TreatmentFaq from '../../components/treatments/TreatmentFaq.astro';
+import ZigzagSection from '../../components/ZigzagSection.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import DraftBanner from '../../components/DraftBanner.astro';
+
+const faqs = [
+  { q: 'Is GentleWave used in every root canal treatment?', a: 'No. Our doctors decide case by case after assessing the tooth, its anatomy and the diagnosis. Some teeth or health conditions may not be suitable.' },
+  { q: 'Does GentleWave replace conventional root canal treatment?', a: 'No. GentleWave is used within root canal treatment, not instead of it. Treatment still involves diagnosis, access, cleaning and shaping as needed, filling the canals and restoring the tooth. GentleWave contributes to the irrigation and cleaning step.' },
+  { q: 'Can GentleWave remove all bacteria from a root canal?', a: 'No. In laboratory studies, reductions in bacterial levels were observed with GentleWave, but complete elimination was not demonstrated, and no current technique can guarantee it. Healing also depends on factors such as the patient’s overall health and how well the tooth is sealed and restored.' },
+  { q: 'Does GentleWave make root canal treatment painless?', a: 'GentleWave does not guarantee a pain-free procedure or recovery. Local anesthesia is used to manage discomfort during root canal treatment, while recovery varies between patients. Current research does not establish that GentleWave alone reduces postoperative pain.' },
+  { q: 'Is GentleWave available in London, Ontario?', a: 'Yes. Our doctors use the GentleWave System at 562 endodontics, at 562 Waterloo Street, when it is appropriate for the tooth. Whether it is an option for you is determined at your consultation.' },
+];
+
+const H2 = 'font-heading text-3xl font-semibold leading-tight text-brand-rust sm:text-[32px]';
+const LINK = 'font-semibold text-brand-rust hover:underline';
+---
+
+<BaseLayout
+  title="The GentleWave System"
+  description="What the GentleWave System is, how it is used during root canal treatment at 562 endodontics in London, Ontario, and what its limits are."
+  noindex
+  nofollow
+>
+  <PageHero title="The GentleWave System" image="/images/clinic/562-endodontics-london-ontario-treatment-room-wide.webp" />
+  <DraftBanner />
+
+  <!-- Intro -->
+  <SplitSection imageSrc="/images/technology/562-endodontics-london-ontario-gentlewave-system.webp" imageAlt="GentleWave system console in a treatment room at 562 endodontics" imageAspect="aspect-3/4">
+    <p class="text-lg text-brand-ink/80">
+      At 562 endodontics, a practice limited to endodontics in London, Ontario, each root canal treatment is planned
+      around the patient’s diagnosis and the anatomy of the tooth. The GentleWave System is one of the technologies our
+      doctors may use during treatment when they consider it appropriate. This page explains what it is and how it fits
+      into care, for patients and for the dentists who refer them.
+    </p>
+    <h2 class={`mt-10 ${H2}`}>What Is the GentleWave System?</h2>
+    <p class="mt-5 text-lg text-brand-ink/80">
+      The GentleWave System, made by Sonendo, is a multisonic irrigation system. During root canal treatment, the
+      inside of the tooth is cleaned with liquids called irrigants, which help dissolve tissue, flush out debris and
+      disinfect the canals. GentleWave is a method of delivering and circulating those irrigants through the root canal
+      system.
+    </p>
+    <p class="mt-4 text-lg text-brand-ink/80">
+      It is not a separate treatment. The tooth must still be accessed, assessed, shaped as needed, filled and
+      restored. GentleWave contributes to one stage: the cleaning and irrigation of the canals.
+      Our <a href="/endodontic-treatments/root-canal/" class={LINK}>Root Canal Treatment</a> page describes the full
+      procedure.
+    </p>
+  </SplitSection>
+
+  <!-- Cómo funciona + video del fabricante -->
+  <ZigzagSection bg="bg-brand-beige" gridCols="md:grid-cols-[46fr_54fr]">
+    <h2 class={H2}>How Does GentleWave Work?</h2>
+    <p class="mt-5 text-lg text-brand-ink/80">
+      Root canals are narrow and can branch into small, irregular spaces where irrigants are difficult to deliver.
+      GentleWave uses fluid dynamics and a broad range of acoustic (sound-wave) energy, which is why it is called
+      “multisonic,” to circulate irrigants through the root canal system without requiring the instrument tip to enter
+      each canal. The aim is to help the irrigants reach, loosen and flush out tissue remnants, debris and biofilm, a
+      thin layer of bacteria that adheres to the canal walls, including in areas that can be difficult to reach with
+      instruments. The extent of canal preparation used alongside it depends on the clinical characteristics of each
+      tooth.
+    </p>
+    <figure slot="media">
+      <div class="rounded-[20px] bg-white p-4 shadow-md">
+        <VideoEmbed youtube="jG12YTYbnEI" title="The GentleWave Procedure" />
+      </div>
+      <figcaption class="mt-3 text-sm italic text-brand-ink/80">
+        Video provided by the manufacturer, Sonendo, Inc. It was not produced by 562 endodontics and does not describe
+        the care we provide.
+      </figcaption>
+    </figure>
+  </ZigzagSection>
+
+  <!-- Cuándo se usa y en qué puede ayudar -->
+  <section class="bg-white py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={H2}>When Might GentleWave Be Used?</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        GentleWave is not used in every root canal treatment. Our doctors decide whether it is appropriate after
+        assessing the tooth, its anatomy, the diagnosis and the patient’s circumstances. Some health conditions or tooth
+        anatomies may make it unsuitable, as the manufacturer’s safety information notes. When GentleWave is not used,
+        treatment is completed with other irrigation and disinfection methods.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        The recommendation is discussed with the patient during the consultation, before treatment begins.
+      </p>
+
+      <h2 class={`mt-12 ${H2}`}>What Can GentleWave Help With?</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        Most of the evidence on GentleWave comes from laboratory studies, many of them on extracted teeth. That evidence
+        is useful, but limited. Within those limits, GentleWave is intended to help with:
+      </p>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-lg text-brand-ink/80">
+        <li><strong>Irrigation and cleaning:</strong> circulating irrigants through the root canal system, including narrow or branching spaces where debris and tissue remnants can remain.</li>
+        <li><strong>Bacteria and biofilm:</strong> in laboratory studies, including research from Canadian universities, reductions in bacterial levels were observed with GentleWave. Complete elimination was not demonstrated, and laboratory findings do not establish clinical outcomes for individual patients.</li>
+        <li><strong>Conservative preparation:</strong> GentleWave has been studied as part of endodontic protocols involving limited canal instrumentation. Whether this approach is appropriate depends on the tooth and the treatment plan. Its effect on long-term tooth survival has not been established.</li>
+      </ul>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        GentleWave does not guarantee any specific result. It works alongside the other steps of treatment, including
+        careful cleaning, sealing and restoration of the tooth.
+      </p>
+    </div>
+  </section>
+
+  <!-- Dentistas que refieren -->
+  <section class="bg-brand-beige py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={H2}>Information for Referring Dentists</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        At 562 endodontics, GentleWave may be used as an adjunct to root canal irrigation. It uses fluid dynamics and
+        multisonic acoustic energy to help circulate irrigating solutions through the root canal system. Our doctors
+        determine whether it is appropriate for each case based on the diagnosis, canal anatomy and overall treatment
+        plan.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        Laboratory studies have examined GentleWave’s ability to reduce bacterial levels and its use with conservative
+        canal instrumentation. Clinical studies that compared complete treatment protocols cannot attribute their
+        results to the irrigation system alone. Together, these findings do not establish that GentleWave improves
+        healing rates or long-term treatment outcomes compared with other irrigation methods.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        To refer a patient, please visit our <a href="/referrals/" class={LINK}>Referrals</a> page.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-brand-beige/50 py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={`text-center ${H2}`}>Frequently Asked Questions About GentleWave</h2>
+      <div class="mt-10">
+        <TreatmentFaq items={faqs} emitSchema={false} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre y contacto -->
+  <section class="bg-white py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={H2}>Endodontic Care at 562 endodontics</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        Technology is only one part of endodontic care. At 562 endodontics, recommendations begin with a clinical
+        examination, radiographs and CBCT imaging if indicated, and options are discussed with each patient before
+        treatment begins. GentleWave is one option within that individualized plan.
+      </p>
+      <h3 class="mt-8 font-heading text-2xl font-semibold text-brand-rust">Contact 562 endodontics</h3>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        <strong>Patients:</strong> if you would like to understand your options,
+        call <a href={phoneHref} class={LINK}>{phone}</a> or email <a href={emailHref} class={LINK}>{email}</a>.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        <strong>Referring dentists:</strong> send a referral through our <a href="/referrals/" class={LINK}>online referral form</a>,
+        CDANet, email or phone.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">We serve the community throughout London and Middlesex County.</p>
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>

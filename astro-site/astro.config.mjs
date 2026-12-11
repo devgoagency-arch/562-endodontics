@@ -46,7 +46,8 @@ export default defineConfig({
     // que los 10 s por defecto.
     maxDuration: 60,
   }),
-  integrations: [sitemap({ filter: (page) => !/\/(404|500)\/?$/.test(page) })],
+  // Fuera del sitemap: páginas de error y borradores no publicados para revisión del cliente.
+  integrations: [sitemap({ filter: (page) => !/\/(404|500)\/?$/.test(page) && !page.includes('/review-7hq4x') })],
   vite: {
     plugins: [tailwindcss()],
   },

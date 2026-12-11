@@ -2,11 +2,13 @@
 // FAQ de página de tratamiento. A diferencia del original en WordPress, la
 // respuesta NO repite la pregunta (era redundante) y el primer ítem viene
 // abierto por defecto. Las respuestas admiten HTML inline (mailto/tel) y se
-// emite el schema FAQPage para resultados enriquecidos.
+// emite el schema FAQPage para resultados enriquecidos (los borradores lo apagan
+// con emitSchema={false}).
 interface Props {
   items: { q: string; a: string }[];
+  emitSchema?: boolean;
 }
-const { items } = Astro.props;
+const { items, emitSchema = true } = Astro.props;
 
 const stripTags = (html: string) => html.replace(/<[^>]+>/g, '');
 const schema = {
@@ -32,4 +34,4 @@ const schema = {
   ))}
 </div>
 
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+{emitSchema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}

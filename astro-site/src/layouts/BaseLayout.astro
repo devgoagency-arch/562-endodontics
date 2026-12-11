@@ -25,8 +25,10 @@ interface Props {
   // Páginas que no deben indexarse (errores): robots noindex y fuera del buscador
   // propio del sitio (Pagefind).
   noindex?: boolean;
+  // Junto con noindex: tampoco seguir sus enlaces (borradores no publicados).
+  nofollow?: boolean;
 }
-const { title, description, autoReveal = true, noindex = false } = Astro.props;
+const { title, description, autoReveal = true, noindex = false, nofollow = false } = Astro.props;
 
 // Vercel fija VERCEL_ENV a "production" solo en el dominio de producción; en
 // previews de rama y en local queda "preview" / "development" / undefined. Esto
@@ -55,7 +57,7 @@ const ogImage = SITE + '/og-image.jpg';
     <link rel="icon" type="image/png" href="/favicon.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#B13E25" />
-    {robotsNoindex && <meta name="robots" content="noindex, follow" />}
+    {robotsNoindex && <meta name="robots" content={nofollow ? 'noindex, nofollow' : 'noindex, follow'} />}
 
     <!-- Open Graph / Twitter: vista previa al compartir el enlace -->
     <meta property="og:type" content="website" />

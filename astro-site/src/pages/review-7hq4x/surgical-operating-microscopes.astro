@@ -1,0 +1,171 @@
+---
+// BORRADOR para revisión clínica (no enlazado ni indexado). Texto del documento del
+// cliente. Misma plantilla que las páginas de tratamiento, sin datos estructurados.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { email, emailHref, phone, phoneHref } from '../../data/business';
+import PageHero from '../../components/PageHero.astro';
+import SplitSection from '../../components/treatments/SplitSection.astro';
+import TreatmentFaq from '../../components/treatments/TreatmentFaq.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import DraftBanner from '../../components/DraftBanner.astro';
+
+const faqs = [
+  { q: 'Does “surgical operating microscope” mean I need surgery?', a: 'No. The equipment can be used in endodontic assessment and nonsurgical treatment as well as surgery. The diagnosis and treatment plan determine whether a surgical procedure is being considered, not the name of the viewing device.' },
+  { q: 'Does a microscope replace root canal treatment?', a: 'No. It provides magnification while the clinician examines or treats the tooth. Cleaning, preparation, filling, and restoration still need to be addressed as part of the treatment plan.' },
+  { q: 'Can it guarantee that every canal will be found?', a: 'No. Locating canals is one described application, but it does not guarantee identifying or treating every canal. Ask your dentist what the assessment indicates for your tooth.' },
+  { q: 'Does a microscope replace dental X-rays?', a: 'No. Magnification and radiographs contribute to assessment in different ways. The need for imaging depends on the clinical question and the information already available. A magnified view does not remove that assessment requirement.' },
+  { q: 'How can I ask about microscope use in London, Ontario?', a: 'Contact 562 endodontics to discuss your assessment and ask how microscope use may be incorporated into your care. Please confirm current availability and the clinic’s approach, as not every appointment follows the same protocol.' },
+];
+
+const H2 = 'font-heading text-3xl font-semibold leading-tight text-brand-rust sm:text-[32px]';
+const LINK = 'font-semibold text-brand-rust hover:underline';
+---
+
+<BaseLayout
+  title="Surgical Operating Microscopes"
+  description="Learn how surgical operating microscopes may support endodontic assessment and treatment at 562 endodontics in London, Ontario, and understand their limits."
+  noindex
+  nofollow
+>
+  <PageHero title="Surgical Operating Microscopes" image="/images/clinic/562-endodontics-london-ontario-endodontist-treating-patient-with-microscope.webp" position="object-[50%_66%]" />
+  <DraftBanner />
+
+  <!-- Intro -->
+  <SplitSection imageSrc="/images/technology/dental-operating-microscope.webp" imageAlt="Dental operating microscope" imageAspect="aspect-978/1024">
+    <p class="text-lg text-brand-ink/80">Last updated: November 17, 2026</p>
+    <p class="mt-5 text-lg text-brand-ink/80">
+      You may encounter the term “microscope” when discussing root canal treatment and have questions about its
+      purpose. At 562 endodontics in London, Ontario, we address equipment questions as part of your care. A surgical
+      operating microscope is a magnification tool used in endodontic assessment and treatment. The term does not
+      indicate that surgery is necessary.
+    </p>
+    <h2 class={`mt-10 ${H2}`}>What Are Surgical Operating Microscopes?</h2>
+    <p class="mt-5 text-lg text-brand-ink/80">
+      A dental operating microscope provides a magnified view of the area the dentist is examining or treating. The
+      American Association of Endodontists describes applications in both diagnosis and endodontic treatment, including
+      locating canals and working with separated instruments.
+    </p>
+    <p class="mt-4 text-lg text-brand-ink/80">
+      It is a viewing aid, not a treatment itself. “Microscope-assisted root canal treatment” means magnification is
+      used during care, but standard treatment steps remain unchanged. Root canal care still involves assessment,
+      cleaning, shaping, filling, and restoration. Our <a href="/endodontic-treatments/root-canal/" class={LINK}>Root Canal Treatment</a> page
+      outlines these steps and their order.
+    </p>
+    <p class="mt-4 text-lg text-brand-ink/80">
+      If a microscope is part of your treatment plan, ask your dentist what they intend to examine with it. The
+      explanation should relate to your specific tooth, not only general information about the technology.
+    </p>
+  </SplitSection>
+
+  <!-- Cómo funciona y cuándo se usa -->
+  <section class="bg-brand-beige py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={H2}>How Does an Operating Microscope Work?</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        The microscope magnifies the treatment area to support the clinician’s visual examination of tooth details. It
+        does not diagnose or perform treatment; the dentist interprets the view and selects the appropriate instruments.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        The level of magnification depends on the equipment. You may ask what the microscope is intended to reveal
+        during your treatment and how those observations relate to other findings.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        A magnified view is one source of information, but other assessment components remain important. Your medical
+        and dental history provide context. Clinical tests and radiographs may also be necessary to understand the
+        problem and plan care.
+      </p>
+
+      <h2 class={`mt-12 ${H2}`}>When Might a Microscope Be Used?</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        Magnification may be used when examining a tooth or performing endodontic treatment. The Canadian Academy of
+        Endodontics lists magnification as one possible approach during examination. The appropriate method depends on
+        clinical findings and individual circumstances.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        The AAE describes microscope use for locating difficult-to-identify canals and for working with separated
+        instruments. Microscopes have also been studied in root-end surgery, which involves treatment around the end of
+        a tooth’s root.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        These are distinct situations, not interchangeable reasons for treatment. Using a microscope does not mean
+        surgery is required or that a specific procedure will be performed. Your dentist should explain the problem
+        being assessed and the reason for the proposed approach.
+      </p>
+    </div>
+  </section>
+
+  <!-- En qué puede ayudar -->
+  <SplitSection imageSrc="/images/team/562-endodontics-london-ontario-endodontist-and-assistants-with-microscope.webp" imageAlt="Clinical team treating a patient with an operating microscope">
+    <h2 class={H2}>What Can Operating Microscopes Help With?</h2>
+    <p class="mt-5 text-lg text-brand-ink/80">Professional resources describe several practical uses:</p>
+    <ul class="mt-4 list-disc space-y-2 pl-5 text-lg text-brand-ink/80">
+      <li><strong>Locating canals:</strong> Magnification may help the clinician find canal openings, including those not readily visible. However, it does not guarantee that every canal will be found or treated.</li>
+      <li><strong>Working with separated instruments:</strong> A microscope may help locate and remove an instrument fragment. Whether removal should be attempted requires assessment, and magnification does not guarantee retrieval.</li>
+      <li><strong>Supporting examination:</strong> The magnified view can aid in assessing the tooth. Findings must still be interpreted with your history, examination results, and relevant images.</li>
+    </ul>
+    <p class="mt-5 text-lg text-brand-ink/80">
+      It is important to distinguish between seeing details and predicting healing. A 2015 Cochrane review found no
+      trials meeting its inclusion criteria and could not determine how magnification devices affect treatment
+      outcomes. This does not prove there is no benefit, and it does not address all research published since that
+      review.
+    </p>
+    <p class="mt-4 text-lg text-brand-ink/80">
+      The sources reviewed for this page do not support promising a specific healing result or long-term tooth survival
+      based only on microscope use.
+    </p>
+  </SplitSection>
+
+  <!-- Dentistas que refieren -->
+  <section class="bg-brand-beige py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={H2}>Information for Referring Dentists</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        Please include the reason for referral, relevant treatment history, and existing radiographs. If there are
+        concerns about untreated anatomy or a separated instrument, include those details to provide context for
+        assessment. The <a href="/referrals/" class={LINK}>Referrals</a> page outlines the submission process.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        One randomized study compared a microscope with an endoscope during root-end surgery, not with treatment without
+        magnification. Its findings should not be read as showing an advantage in nonsurgical root canal treatment
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        Professional descriptions of microscope applications and clinical outcome evidence address different questions.
+        Treatment recommendations still require assessment of the tooth and available options, including any limitations
+        to discuss with you.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-brand-beige/50 py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={`text-center ${H2}`}>Frequently Asked Questions About Operating Microscopes</h2>
+      <div class="mt-10">
+        <TreatmentFaq items={faqs} emitSchema={false} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre y contacto -->
+  <section class="bg-white py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={H2}>Endodontic Care at 562 endodontics</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        You are encouraged to ask about the purpose of any equipment. The discussion should also address your diagnosis,
+        treatment options, and the risks and limitations of the proposed care. Equipment is one part of the explanation,
+        not a guarantee of the outcome.
+      </p>
+      <h3 class="mt-8 font-heading text-2xl font-semibold text-brand-rust">Contact 562 endodontics</h3>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        <strong>Patients:</strong> Call <a href={phoneHref} class={LINK}>{phone}</a> or email <a href={emailHref} class={LINK}>{email}</a> to
+        discuss an assessment in London, Ontario.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        <strong>Referring dentists:</strong> Submit a referral through our <a href="/referrals/" class={LINK}>online referral form</a>.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">We are located at 562 Waterloo Street, London, Ontario.</p>
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>
