@@ -11,6 +11,7 @@ interface Props {
   bg?: string;
   imageAspect?: string;
   imageRounded?: string;
+  imageCaption?: string; // leyenda opcional bajo la imagen (para ilustraciones)
   textCols?: string; // ej. "md:col-span-3" cuando el texto debe pesar más que la mitad
   imageCols?: string;
   gridCols?: string; // override del md:grid-cols-5 base, ej. "md:grid-cols-[24fr_76fr]"
@@ -23,6 +24,7 @@ const {
   bg = 'bg-white',
   imageAspect = 'aspect-4/3',
   imageRounded = 'rounded-[20px]',
+  imageCaption,
   textCols = 'md:col-span-3',
   imageCols = 'md:col-span-2',
   gridCols = 'md:grid-cols-5',
@@ -38,6 +40,7 @@ const imageSize_ = await imageSize(imageSrc);
     </div>
     <div class={`${imageCols} ${imagePosition === 'left' ? 'md:order-1' : ''}`}>
       <img src={imageSrc} width={imageSize_.width} height={imageSize_.height} alt={imageAlt} class={`h-full w-full ${imageAspect} ${imageRounded} object-cover shadow-md`} loading="lazy" />
+      {imageCaption && <p class="mt-2 text-sm italic text-brand-ink/80">{imageCaption}</p>}
     </div>
   </div>
 </section>
