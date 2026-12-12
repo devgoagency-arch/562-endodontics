@@ -1,0 +1,236 @@
+---
+// BORRADOR para revisión clínica (no enlazado ni indexado). Texto del documento del
+// cliente ("Dental CT Scan (CBCT) page v2"). Misma plantilla que las demás páginas
+// de borrador, sin datos estructurados.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { email, emailHref, phone, phoneHref } from '../../data/business';
+import PageHero from '../../components/PageHero.astro';
+import SplitSection from '../../components/treatments/SplitSection.astro';
+import TreatmentFaq from '../../components/treatments/TreatmentFaq.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import DraftBanner from '../../components/DraftBanner.astro';
+
+const faqs = [
+  { q: 'Will I need a CBCT scan for every root canal treatment?', a: 'No. The decision depends on your examination and the images already available. We consider a scan only when other imaging cannot answer the question.' },
+  { q: 'Can a CBCT scan show every crack?', a: 'No scan can guarantee that. CBCT can sometimes show bone changes linked to a root fracture, but artifacts and other limits apply, and clinical findings remain part of the assessment.' },
+  { q: 'How much radiation is involved?', a: 'It varies by scanner and settings. Ask what is proposed in your case and why it is justified; a general figure will not describe your examination.' },
+  { q: 'Can the images I already have be used?', a: 'They may help. Recent images let the clinician judge whether another scan is needed, so tell the team where you had yours taken. Whether they are enough depends on the clinical question.' },
+  { q: 'Where would a scan be taken?', a: 'Imaging arrangements depend on your assessment. Before you book, contact 562 endodontics to ask how a dental CT scan would be arranged in London, Ontario.' },
+];
+
+const H2 = 'font-heading text-3xl font-semibold leading-tight text-brand-rust sm:text-[32px]';
+const LINK = 'font-semibold text-brand-rust hover:underline';
+---
+
+<BaseLayout
+  title="Dental CT Scan (CBCT)"
+  description="Learn when a dental CT scan (CBCT) may be considered at 562 endodontics in London, Ontario, including radiation risks and how imaging is justified."
+  noindex
+  nofollow
+>
+  <PageHero title="Dental CT Scan (CBCT)" image="/images/clinic/562-endodontics-london-ontario-treatment-room-wide.webp" />
+  <DraftBanner />
+
+  <!-- Intro -->
+  <SplitSection imageSrc="/images/technology/cbct-dental-ct-scanner.webp" imageAlt="CBCT scanner control screen at 562 endodontics" imageAspect="aspect-1136/998">
+    <p class="text-lg text-brand-ink/80">
+      A dental CT scan answers one specific question about a tooth and the bone around it. It is not part of every root
+      canal treatment. A scan is considered only after an examination and, where needed, conventional radiographs
+      (standard dental X-rays), and only if a question remains unanswered.
+    </p>
+    <p class="mt-4 text-lg text-brand-ink/80">
+      Cone beam computed tomography (CBCT) is a CT scan for teeth and jaws. The scanner takes X-ray images from many
+      angles and combines them into a three-dimensional view, which the clinician can examine from several directions.
+    </p>
+    <p class="mt-4 text-lg text-brand-ink/80">
+      This page explains when a dental CT scan may be considered at 562 endodontics in London, Ontario, and what to ask
+      before you agree to one.
+    </p>
+  </SplitSection>
+
+  <!-- Cuándo tiene sentido -->
+  <section class="bg-brand-beige py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={H2}>When a Scan Makes Sense</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        Ontario’s standard for dental CT scanners says to use a scan only when conventional dental radiography or another
+        lower-dose option cannot answer the question well enough. It states that scans must not be routine or for
+        screening, and that each one must be justified for the individual patient: the expected benefit must outweigh
+        the risk. The prescribing dentist decides for each patient.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        Professional guidance on CBCT in endodontics lists situations where the extra information may help, such as:
+      </p>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-lg text-brand-ink/80">
+        <li>symptoms or X-ray findings that do not point to a clear cause, when conventional imaging is inconclusive</li>
+        <li><a href="/endodontic-treatments/dental-trauma/" class={LINK}>injury to the teeth</a> and the bone around them</li>
+        <li>complex root canal anatomy</li>
+        <li><a href="/endodontic-treatments/endodontic-retreatment/" class={LINK}>retreatment</a>, when an untreated canal or a complication from earlier treatment is suspected</li>
+        <li>root resorption (gradual loss of root structure) that may be treatable</li>
+        <li>preparation for complex <a href="/endodontic-treatments/apical-surgery/" class={LINK}>endodontic surgery</a>, to see how close the area is to nearby structures</li>
+        <li>bone changes that suggest a <a href="/endodontic-treatments/cracked-teeth/" class={LINK}>root fracture</a>, when the examination and conventional imaging are not conclusive</li>
+      </ul>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        Even then, the key question is whether the extra information is likely to change the diagnosis or the treatment plan.
+      </p>
+    </div>
+  </section>
+
+  <!-- Qué puede y no puede mostrar -->
+  <SplitSection imageSrc="/images/technology/562-endodontics-london-ontario-cbct-field-of-view-illustration.webp" imageAlt="Illustration of a lower dental arch with a small transparent cylinder around a single molar, showing a limited scan area" imageAspect="aspect-4/3">
+    <h2 class={H2}>What a Scan Can and Cannot Show</h2>
+    <p class="mt-5 text-lg text-brand-ink/80">
+      The images can show the shape of the roots and canals, the bone around the roots, and how the tooth relates to
+      nearby structures. The clinician can view them as slices taken from different directions. A conventional
+      radiograph shows these structures as a single two-dimensional image.
+    </p>
+    <p class="mt-4 text-lg text-brand-ink/80">
+      The technique has limits. Metal restorations, posts, and the materials used to fill root canals produce artifacts
+      (streaks or distortions) that can hide detail, and movement during the scan blurs the image. A crack may not show
+      up; the scan does not treat anything, and it cannot predict how a tooth will respond to treatment. We interpret
+      the findings alongside your history and clinical examination. Our
+      <a href="/endodontic-treatments/root-canal/" class={LINK}>Root Canal Treatment</a> page explains how assessment
+      fits into your care.
+    </p>
+    <p class="mt-4 text-lg text-brand-ink/80">
+      The area included in a scan is called the field of view. We keep it limited to the region needed to answer the
+      clinical question.
+    </p>
+  </SplitSection>
+
+  <!-- 2D vs 3D: ejemplos reales -->
+  <section class="bg-brand-beige py-16 lg:py-20">
+    <div class="mx-auto max-w-5xl px-6">
+      <div class="grid items-start gap-8 md:grid-cols-[2fr_3fr]">
+        <figure>
+          <img
+            src="/images/technology/562-endodontics-london-ontario-periapical-radiograph-example.webp"
+            width="590"
+            height="888"
+            alt="Conventional dental radiograph of two upper front teeth, a single flat two-dimensional image"
+            class="w-full rounded-[20px] shadow-md"
+            loading="lazy"
+          />
+          <figcaption class="mt-3 text-sm italic text-brand-ink/80">Example of a conventional (2D) radiograph: one flat image.</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="/images/technology/562-endodontics-london-ontario-cbct-multiplanar-views-example.webp"
+            width="1008"
+            height="1008"
+            alt="CBCT views of the upper front teeth shown from different directions: an axial slice, a three-dimensional rendering, a coronal slice and a sagittal slice"
+            class="w-full rounded-[20px] shadow-md"
+            loading="lazy"
+          />
+          <figcaption class="mt-3 text-sm italic text-brand-ink/80">Example of CBCT views from different directions: axial slice (top left), 3D rendering (top right), coronal slice (bottom left) and sagittal slice (bottom right).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Radiación -->
+  <section class="bg-brand-beige py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={H2}>Radiation and the ALARA Principle</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        CBCT uses X-rays, a form of ionizing radiation. The dose depends on the equipment, the exposure settings, and the
+        field of view, so no single figure applies to every scan. Ontario’s standard for dental CT scanners states that
+        doses are usually significantly higher than those from conventional dental radiographs. For that reason, each
+        scan must be justified first.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        ALARA stands for “as low as reasonably achievable.” It applies at two points. Before the scan, the question is
+        whether the information is needed at all. During the scan, we choose settings to suit the patient and the
+        question. Some exposure always remains.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        The European Society of Endodontology’s 2019 position statement notes that children are more sensitive to
+        radiation than adults, which is why the decision needs extra care. If you are or could be pregnant, please tell
+        the team before any imaging.
+      </p>
+    </div>
+  </section>
+
+  <!-- Preguntas antes de aceptar -->
+  <section class="bg-white py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={H2}>Questions to Ask Before You Agree to a Scan</h2>
+      <ul class="mt-5 list-disc space-y-2 pl-5 text-lg text-brand-ink/80">
+        <li>What question is the scan meant to answer?</li>
+        <li>Could the images I already have, or a conventional radiograph, answer it?</li>
+        <li>How could the result change my diagnosis or treatment plan?</li>
+        <li>What area will be scanned, and what exposure should I expect?</li>
+        <li>What are the alternatives, and what happens if I decide not to have the scan?</li>
+      </ul>
+      <p class="mt-5 text-lg text-brand-ink/80">You should have clear answers to these before you decide.</p>
+
+      <h2 class={`mt-12 ${H2}`}>How Scans Are Reviewed in Ontario</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        The Royal College of Dental Surgeons of Ontario (RCDSO) regulates dental CT scanner use. A facility that operates
+        a dental CT scanner needs an annual CT Facility Permit. Dentists who prescribe, take, interpret, or report on
+        scans need CT Member Authorization. The requirements are set out on the RCDSO
+        <a href="https://www.rcdso.org/en-ca/permits-and-renewals/dental-ct-scanners" class={LINK} target="_blank" rel="noopener noreferrer">Dental CT Scanners</a> page.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        Under the RCDSO standard, the prescribing dentist is responsible for the scan from the order to the final report.
+        The standard requires review of the entire captured volume, not just the tooth that prompted the scan, and a
+        written interpretation report for every scan.
+      </p>
+    </div>
+  </section>
+
+  <!-- Dentistas que refieren -->
+  <section class="bg-brand-beige py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={H2}>Information for Referring Dentists</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        A referring dentist may request a scan, but the prescribing dentist must decide whether it is justified. To
+        support that decision, please include with your referral:
+      </p>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-lg text-brand-ink/80">
+        <li>the clinical question and your provisional diagnosis</li>
+        <li>relevant treatment history</li>
+        <li>recent radiographs or other images of the area, or a written report of them</li>
+        <li>the names of any other dentists who should receive a copy of the report</li>
+      </ul>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        The AAE/AAOMR joint position statement on CBCT in endodontics (2025 update) also advises selective use. Each
+        decision should rest on the clinical indications, the images that already exist, and the patient’s needs. For
+        scans taken in Ontario, the RCDSO requirements apply. To submit a case, visit our
+        <a href="/referrals/" class={LINK}>Referrals</a> page.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-brand-beige/50 py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={`text-center ${H2}`}>Frequently Asked Questions About Dental CT Scans</h2>
+      <div class="mt-10">
+        <TreatmentFaq items={faqs} emitSchema={false} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre y contacto -->
+  <section class="bg-white py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class={H2}>Talk It Through With Us</h2>
+      <p class="mt-5 text-lg text-brand-ink/80">
+        If a scan is recommended, you should know why it was suggested and what the alternatives are. Questions are
+        welcome at any point.
+      </p>
+      <h3 class="mt-8 font-heading text-2xl font-semibold text-brand-rust">Contact 562 endodontics</h3>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        <strong>Patients:</strong> Call <a href={phoneHref} class={LINK}>{phone}</a> or email <a href={emailHref} class={LINK}>{email}</a> to
+        discuss an assessment in London, Ontario.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">
+        <strong>Referring dentists:</strong> Submit a referral through our <a href="/referrals/" class={LINK}>online referral form</a>.
+      </p>
+      <p class="mt-4 text-lg text-brand-ink/80">We are located at 562 Waterloo Street, London, Ontario.</p>
+    </div>
+  </section>
+
+  <ContactCta />
+</BaseLayout>
